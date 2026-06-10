@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deborah Santos - Consultoria & Mentoria Neonatal</title>
+    <!-- Tailwind CSS para estilização moderna e rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para tipografia premium de alta costura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tipografia da Identidade Visual */
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .font-sans {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Paleta de Cores Oficial do Guia de Marca */
+        :root {
+            --brand-gold: #E6B767;
+            --brand-peach: #EFC6A1;
+            --brand-terracotta: #E9917D;
+            --brand-blush: #F2BFB4;
+            --brand-cream: #FCF6EC;
+            --text-dark: #4A3F35;
+            --text-muted: #7C6E62;
+        }
+
+        body {
+            background-color: var(--brand-cream);
+            color: var(--text-dark);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Animação suave para rotação do selo oficial */
+        @keyframes rotate-stamp {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-stamp {
+            animation: rotate-stamp 28s linear infinite;
+        }
+
+        /* Suavização de transições globais */
+        .transition-theme {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+    <!-- Toast Personalizado para Sucesso de Cópia -->
+    <div id="copy-toast" class="fixed bottom-6 right-6 z-50 text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300" style="background-color: var(--brand-terracotta);">
+        <svg class="w-5 h-5 text-white animate-pulse" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span class="font-medium text-sm">Texto copiado com sucesso! Pronto para colar no WhatsApp.</span>
+    </div>
+
+    <!-- Painel de Controle do Usuário (Deborah) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b px-4 py-3 shadow-sm" style="border-color: var(--brand-peach);">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Marca/Identidade de Cabeçalho -->
+            <div class="flex items-center gap-3">
+                <div class="w-2.5 h-2.5 rounded-full" style="background-color: var(--brand-terracotta);"></div>
+                <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-500">
+                    Apresentação de Serviços & Vendas
+                </span>
+            </div>
+
+            <!-- Seleção de Cores Ativas (Paleta Dinâmica baseada nos uploads) -->
+            <div class="flex items-center gap-2 bg-[#FCF6EC] px-3 py-1.5 rounded-full border" style="border-color: var(--brand-peach);">
+                <span class="text-[9px] font-bold tracking-wider uppercase mr-1" style="color: var(--text-muted);">Tema Ativo:</span>
+                <button onclick="setTheme('cream')" class="w-5 h-5 rounded-full border border-black/10 focus:scale-125 transition-all" style="background-color: #FCF6EC;" title="Creme Claro"></button>
+                <button onclick="setTheme('peach')" class="w-5 h-5 rounded-full border border-black/10 focus:scale-125 transition-all" style="background-color: #EFC6A1;" title="Bege Pêssego"></button>
+                <button onclick="setTheme('gold')" class="w-5 h-5 rounded-full border border-black/10 focus:scale-125 transition-all" style="background-color: #E6B767;" title="Ocre Dourado"></button>
+                <button onclick="setTheme('blush')" class="w-5 h-5 rounded-full border border-black/10 focus:scale-125 transition-all" style="background-color: #F2BFB4;" title="Rosa Seco"></button>
+                <button onclick="setTheme('terracotta')" class="w-5 h-5 rounded-full border border-black/10 focus:scale-125 transition-all" style="background-color: #E9917D;" title="Coral Terracota"></button>
+            </div>
+            
+            <!-- Menu de Visualização -->
+            <div class="flex items-center gap-1.5 p-1 rounded-full border bg-[#FCF6EC]" style="border-color: var(--brand-peach);">
+                <button id="tab-preview" onclick="switchTab('preview')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-white shadow-sm" style="background-color: var(--brand-terracotta);">
+                    Ver Proposta
+                </button>
+                <button id="tab-generator" onclick="switchTab('generator')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-slate-500 hover:text-slate-800">
+                    Gerar WhatsApp
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteceitualização Central da Lâmina -->
+    <main class="max-w-4xl mx-auto px-4 py-8 md:py-16">
+
+        <!-- ================= ABA 1: VISUALIZAÇÃO DA LÂMINA INTERATIVA ================= -->
+        <article id="panel-preview" class="space-y-16 transition-theme">
+            
+            <!-- Logotipo Principal com Selo Circular em SVG Puro -->
+            <section class="text-center space-y-6">
+                
+                <div class="relative inline-flex items-center justify-center w-48 h-48 mx-auto transition-transform hover:scale-105 duration-500">
+                    <!-- Selo Circular de Autoridade em Belo Horizonte -->
+                    <svg class="absolute inset-0 w-full h-full animate-stamp" viewBox="0 0 200 200">
+                        <path id="stampPath" d="M 100, 100 m -72, 0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" fill="none" />
+                        <text font-style="normal" font-weight="600" font-size="7.5" fill="#E9917D" letter-spacing="3.8" class="font-sans uppercase">
+                            <textPath href="#stampPath" startOffset="0%">
+                                ASSISTÊNCIA QUALIFICADA PARA AS FAMÍLIAS • ASSISTÊNCIA QUALIFICADA PARA AS FAMÍLIAS •
+                            </textPath>
+                        </text>
+                    </svg>
+
+                    <!-- Círculo Interno com o Logotipo Reconstruído -->
+                    <div class="absolute w-28 h-28 flex items-center justify-center bg-white rounded-full shadow-md border" style="border-color: var(--brand-peach);">
+                        <svg class="w-16 h-16 transition-theme" id="dynamic-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Círculo de Cesta Superior (Mãe/Filho) -->
+                            <circle cx="50" cy="12" r="7" fill="#E9917D" />
+                            <!-- Corpo/Abraço Principal Symmetrical Curves -->
+                            <path d="M50 83C50 83 23 59 23 41C23 29.5 32.5 22 43.5 25.5C46.5 26.5 49.5 28.5 50 30.5C50.5 28.5 53.5 26.5 56.5 25.5C67.5 22 77 29.5 77 41C77 59 50 83 50 83Z" 
+                                  stroke="#E9917D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- Ponto de Base Inferior -->
+                            <circle cx="50" cy="91" r="4" fill="#E9917D" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <h1 class="text-3xl md:text-5xl font-light tracking-[0.22em] mt-4 uppercase font-serif transition-theme" id="dynamic-header-title" style="color: var(--brand-terracotta);">
+                        DEBORAH SANTOS
+                    </h1>
+                    <p class="text-xs md:text-sm tracking-[0.35em] font-light uppercase" style="color: var(--text-muted);">
+                        enfermeira obstetra
+                    </p>
+                </div>
+            </section>
+
+            <!-- Card de Capa / Descrição do Serviço de Consultoria -->
+            <section class="rounded-3xl p-8 md:p-12 shadow-sm text-center space-y-6 max-w-3xl mx-auto border transition-theme" id="hero-card" style="background-color: var(--brand-blush); border-color: var(--brand-peach);">
+                <span class="inline-block px-4 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase bg-white text-dark shadow-sm">
+                    Acompanhamento de Transição
+                </span>
+                <h2 class="text-2xl md:text-4xl font-serif leading-tight font-light text-dark">
+                    Mentoria Neonatal e Cuidados Práticos
+                </h2>
+                <p class="text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-light text-dark">
+                    A transição dos primeiros dias em casa com o recém-nascido traz um mundo de aprendizagens. Ofereço suporte técnico de excelência clínica e um olhar atencioso para que cada passo seja vivido com plenitude e bem-estar.
+                </p>
+                <div class="flex flex-wrap justify-center items-center gap-6 pt-6 border-t text-xs uppercase tracking-widest font-semibold border-white/40 text-dark">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Período de 8 horas
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Belo Horizonte (BH)
+                    </span>
+                </div>
+            </section>
+
+            <!-- Selo UFMG de Qualificação Profissional -->
+            <section class="rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 shadow-sm border bg-white border-peach" style="border-color: var(--brand-peach);">
+                <div class="p-4 rounded-full bg-cream text-terracotta transition-theme" id="badge-icon-bg" style="background-color: var(--brand-cream);">
+                    <svg class="w-10 h-10 transition-theme" id="badge-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color: var(--brand-terracotta);">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                    </svg>
+                </div>
+                <div class="space-y-2 text-center md:text-left">
+                    <span class="text-[10px] font-bold tracking-[0.25em] uppercase transition-theme" id="dynamic-badge-label" style="color: var(--brand-terracotta);">Qualificação Acadêmica</span>
+                    <h3 class="text-xl font-medium font-serif text-dark">
+                        Selo de Cuidado Obstétrico UFMG
+                    </h3>
+                    <p class="text-sm leading-relaxed text-muted">
+                        A minha atuação profissional é inteiramente sustentada pela minha <strong>formação e residência em Enfermagem Obstétrica pela UFMG</strong>. Este percurso confere-me robustez e precisão científica na tomada de decisões, aliada a uma assistência sensível do binômio mãe-bebê.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Bloco do Escopo de Atendimento da Mentoria -->
+            <section class="space-y-8">
+                <div class="text-center space-y-2">
+                    <span class="text-[10px] font-semibold tracking-[0.3em] uppercase transition-theme" id="scope-top-label" style="color: var(--brand-terracotta);">O Programa Completo</span>
+                    <h2 class="text-2xl md:text-3xl font-serif text-dark">Roteiro do Nosso Encontro</h2>
+                    <p class="text-sm max-w-lg mx-auto font-light text-muted">
+                        Durante as 8 horas em que estarei na sua casa, abordaremos todos os pontos cruciais com calma, adaptando o ritmo às mamadas do bebê.
+                    </p>
+                </div>
+
+                <!-- Lista Funcional do Escopo -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <!-- Item 1: Amamentação -->
+                    <div class="rounded-2xl p-6 border shadow-sm space-y-4 bg-white transition-all hover:scale-[1.01]" style="border-color: var(--brand-peach);">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl text-white" style="background-color: var(--brand-terracotta);">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </div>
+                            <h4 class="text-base font-semibold font-serif text-dark">Manejo da amamentação</h4>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed text-muted">
+                            Correção prática de posicionamento e pega, mitigação de fissuras e dores mamárias, e estratégias para nutrir o seu bebê com leveza e de forma prazerosa.
+                        </p>
+                        <ul class="pt-3 border-t space-y-1.5 text-xs text-dark" style="border-color: var(--brand-cream);">
+                            <li>• Posicionamento ergonômico mãe e filho</li>
+                            <li>• Massagem terapêutica e ordenha de alívio</li>
+                            <li>• Apoio continuado à livre demanda</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 2: Cuidados de Rotina -->
+                    <div class="rounded-2xl p-6 border shadow-sm space-y-4 bg-white transition-all hover:scale-[1.01]" style="border-color: var(--brand-peach);">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl text-white" style="background-color: var(--brand-terracotta);">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                            </div>
+                            <h4 class="text-base font-semibold font-serif text-dark">Cuidados do recém-nascido</h4>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed text-muted">
+                            Organização e execução das tarefas diárias do bebê com abordagem humanizada e respeitadora do seu tempo de adaptação.
+                        </p>
+                        <ul class="pt-3 border-t space-y-1.5 text-xs text-dark" style="border-color: var(--brand-cream);">
+                            <li>• Banho humanizado (imersão tranquila)</li>
+                            <li>• Cuidados seguros ao coto umbilical</li>
+                            <li>• Rotina eficaz de alívio de cólicas</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 3: Segurança de Sono -->
+                    <div class="rounded-2xl p-6 border shadow-sm space-y-4 bg-white transition-all hover:scale-[1.01]" style="border-color: var(--brand-peach);">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl text-white" style="background-color: var(--brand-terracotta);">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <h4 class="text-base font-semibold font-serif text-dark">Segurança e acompanhamento</h4>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed text-muted">
+                            Instruções detalhadas para prevenção de acidentes domésticos e reconhecimento ágil dos sinais clínicos de bem-estar.
+                        </p>
+                        <ul class="pt-3 border-t space-y-1.5 text-xs text-dark" style="border-color: var(--brand-cream);">
+                            <li>• Preparação do ambiente de sono seguro</li>
+                            <li>• Desengasgo e manobras preventivas primárias</li>
+                            <li>• Identificação de alterações físicas e de pele</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 4: Autonomia -->
+                    <div class="rounded-2xl p-6 border shadow-sm space-y-4 bg-white transition-all hover:scale-[1.01]" style="border-color: var(--brand-peach);">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl text-white" style="background-color: var(--brand-terracotta);">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h4 class="text-base font-semibold font-serif text-dark">Autonomia da família</h4>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed text-muted">
+                            Sólido desenvolvimento de habilidades dos pais para que consigam gerir as rotinas domésticas sozinhos.
+                        </p>
+                        <ul class="pt-3 border-t space-y-1.5 text-xs text-dark" style="border-color: var(--brand-cream);">
+                            <li>• Consolidação de autoconfiança nos atos</li>
+                            <li>• Construção de rede de apoio e tarefas</li>
+                            <li>• Gestão emocional de estresse inicial</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Card de Visão Final -->
+            <div class="rounded-3xl p-8 text-center max-w-2xl mx-auto border" style="background-color: var(--brand-cream); border-color: var(--brand-terracotta); border-style: dashed;">
+                <h4 class="text-base font-serif tracking-wider uppercase mb-2 text-terracotta" id="pact-title" style="color: var(--brand-terracotta);">Autonomia no Lar</h4>
+                <p class="text-sm md:text-base font-light italic leading-relaxed text-dark">
+                    "O nosso verdadeiro sucesso será o momento em que, com carinho e após o meu período no seu lar, vocês se sintam perfeitamente seguros e munidos de ferramentas técnicas para cuidar do seu bebê de forma autônoma." 🤍
+                </p>
+            </div>
+
+            <!-- Preçário e Condições de Serviço -->
+            <section class="bg-white rounded-3xl p-8 md:p-12 border shadow-sm max-w-2xl mx-auto space-y-8" style="border-color: var(--brand-peach);">
+                <div class="text-center space-y-2">
+                    <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-muted">Transparência nos Valores</span>
+                    <h3 class="text-2xl font-serif text-dark">Investimento Proposto</h3>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-6 rounded-2xl border space-y-2 bg-cream border-peach" style="background-color: var(--brand-cream); border-color: var(--brand-peach);">
+                    <span class="text-xs uppercase tracking-widest text-muted">Atendimento Exclusivo de 8 horas</span>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-xl font-semibold text-dark">R$</span>
+                        <span class="text-4xl md:text-5xl font-serif font-light text-terracotta" id="price-tag" style="color: var(--brand-terracotta);">700,00</span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider font-semibold text-terracotta" id="sub-price-tag" style="color: var(--brand-terracotta);">Por período dedicado</span>
+                </div>
+
+                <!-- Detalhes Fiscais e Logística -->
+                <div class="space-y-3.5 max-w-md mx-auto text-xs sm:text-sm text-muted">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 shrink-0 text-terracotta" id="bullet-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color: var(--brand-terracotta);"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Deslocamento de atendimento integralmente incluído para Belo Horizonte (BH).</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 shrink-0 text-terracotta" id="bullet-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color: var(--brand-terracotta);"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Emissão de Nota Fiscal de Enfermagem (útil para reembolso no plano de saúde).</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 shrink-0 text-terracotta" id="bullet-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color: var(--brand-terracotta);"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Base de conduta pautada rigorosamente pela Enfermagem Obstétrica da UFMG.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action (Reservas) -->
+            <section class="text-center space-y-6 pt-8 border-t max-w-xl mx-auto border-peach" style="border-color: var(--brand-peach);">
+                <h4 class="text-xl font-serif text-dark">Vamos encontrar uma data para vocês?</h4>
+                <p class="text-xs sm:text-sm leading-relaxed text-muted">
+                    Como dou primazia absoluta à qualidade em cada assessoria individualizada, a minha capacidade de agenda mensal é limitada. Garanta a sua segurança reservando a data com antecedência.
+                </p>
+                <div class="flex justify-center">
+                    <a href="https://wa.me/5531999999999?text=Olá Deborah! Vi sua proposta de Mentoria Neonatal e gostaria de verificar disponibilidade de agenda!" target="_blank" class="inline-flex items-center justify-center gap-2 text-white font-medium px-8 py-3.5 rounded-full transition-all shadow-md hover:shadow-lg text-xs tracking-widest uppercase hover:opacity-90 bg-terracotta" id="dynamic-button" style="background-color: var(--brand-terracotta);">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.488 1.981 14.03 .953 11.416.953c-5.44 0-9.866 4.369-9.87 9.796-.001 1.77.466 3.498 1.354 5.03l-.993 3.624 3.74-.969c1.502.825 3.01 1.25 4.35 1.25z"></path></svg>
+                        Agendar via WhatsApp
+                    </a>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- ================= ABA 2: GERADOR DE MENSAGENS PARA WHATSAPP ================= -->
+        <article id="panel-generator" class="space-y-8 hidden transition-theme">
+            
+            <div class="rounded-2xl p-6 border space-y-4 bg-cream border-peach" style="background-color: var(--brand-cream); border-color: var(--brand-peach);">
+                <div class="flex items-center gap-2 text-terracotta" id="generator-header-icon" style="color: var(--brand-terracotta);">
+                    <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h3 class="font-semibold text-lg font-serif text-dark">Assistente de Compartilhamento Rápido</h3>
+                </div>
+                <p class="text-xs text-muted leading-relaxed">
+                    Personalize a mensagem com os dados exclusivos da sua cliente e copie o texto estruturado para envio direto pelo WhatsApp. Rápido, profissional e sem erros.
+                </p>
+            </div>
+
+            <!-- Painel de Inputs -->
+            <div class="bg-white rounded-2xl p-6 border shadow-sm space-y-4 border-peach" style="border-color: var(--brand-peach);">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-muted">Nome da Mãe / Pais</label>
+                        <input 
+                            type="text" 
+                            id="parent-name" 
+                            placeholder="Ex: Mariana" 
+                            oninput="refreshTextPreview()"
+                            class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-all text-dark bg-cream border-peach"
+                            style="background-color: var(--brand-cream); border-color: var(--brand-peach);"
+                        />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-muted">Nome do Bebê (Opcional)</label>
+                        <input 
+                            type="text" 
+                            id="baby-name" 
+                            placeholder="Ex: Leo" 
+                            oninput="refreshTextPreview()"
+                            class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-all text-dark bg-cream border-peach"
+                            style="background-color: var(--brand-cream); border-color: var(--brand-peach);"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área de Visualização e Cópia -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-muted">Texto Pronto</span>
+                    <button onclick="handleClipboardCopy()" class="inline-flex items-center gap-1.5 text-xs font-semibold hover:opacity-80 text-terracotta" style="color: var(--brand-terracotta);">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        Copiar Mensagem
+                    </button>
+                </div>
+
+                <!-- Preview Div -->
+                <div id="preview-text-box" class="bg-white rounded-2xl p-6 border text-xs sm:text-sm font-mono whitespace-pre-wrap max-h-[420px] overflow-y-auto leading-relaxed text-dark" style="border-color: var(--brand-peach);"></div>
+            </div>
+
+            <!-- Botão de Ação -->
+            <div class="flex justify-center">
+                <button onclick="handleClipboardCopy()" class="inline-flex items-center justify-center gap-2 text-white px-8 py-3.5 rounded-full font-medium transition-all shadow-md text-xs tracking-widest uppercase hover:opacity-90 bg-terracotta" style="background-color: var(--brand-terracotta);">
+                    Copiar e Ir para o WhatsApp
+                </button>
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="py-12 text-center text-xs space-y-4 border-t bg-white border-peach" style="border-color: var(--brand-peach);">
+        <p class="tracking-widest uppercase font-serif text-muted">DEBORAH SANTOS • ENFERMAGEM OBSTÉTRICA</p>
+        <div class="flex justify-center gap-6 text-terracotta" id="footer-socials" style="color: var(--brand-terracotta);">
+            <span class="cursor-pointer font-medium hover:opacity-80">@deborahsantos.enfo</span>
+            <span class="cursor-pointer font-medium hover:opacity-80">Belo Horizonte (BH)</span>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript Dinâmica -->
+    <script>
+        // Mapeamento dinâmico de cores da marca
+        const colorPalette = {
+            cream: { cream: '#FCF6EC', terracotta: '#E9917D', blush: '#F2BFB4', gold: '#E6B767' },
+            peach: { cream: '#FDF3E7', terracotta: '#E69C89', blush: '#EFC6A1', gold: '#D8A47F' },
+            gold: { cream: '#FAF3E3', terracotta: '#C8943F', blush: '#E6B767', gold: '#A8792F' },
+            blush: { cream: '#FCF4F2', terracotta: '#E9917D', blush: '#F2BFB4', gold: '#D68370' },
+            terracotta: { cream: '#FBF0EE', terracotta: '#B86856', blush: '#E9917D', gold: '#934E3F' }
+        };
+
+        // Função para alternar dinamicamente os tons da identidade visual
+        function setTheme(colorName) {
+            const selected = colorPalette[colorName];
+            if (!selected) return;
+
+            // Atualiza variáveis raiz do CSS para cores suaves e transições
+            document.documentElement.style.setProperty('--brand-cream', selected.cream);
+            document.documentElement.style.setProperty('--brand-terracotta', selected.terracotta);
+            document.documentElement.style.setProperty('--brand-blush', selected.blush);
+            document.documentElement.style.setProperty('--brand-gold', selected.gold);
+
+            // Atualiza elementos específicos para garantir contraste excelente
+            document.getElementById('dynamic-header-title').style.color = selected.terracotta;
+            document.getElementById('scope-top-label').style.color = selected.terracotta;
+            document.getElementById('pact-title').style.color = selected.terracotta;
+            document.getElementById('price-tag').style.color = selected.terracotta;
+            document.getElementById('sub-price-tag').style.color = selected.terracotta;
+            document.getElementById('dynamic-button').style.backgroundColor = selected.terracotta;
+            
+            // Ícone do selo UFMG
+            document.getElementById('badge-icon').style.color = selected.terracotta;
+            document.getElementById('badge-icon-bg').style.backgroundColor = selected.cream;
+            document.getElementById('dynamic-badge-label').style.color = selected.terracotta;
+
+            // Bullets do check-list financeiro
+            document.getElementById('bullet-1').style.color = selected.terracotta;
+            document.getElementById('bullet-2').style.color = selected.terracotta;
+            document.getElementById('bullet-3').style.color = selected.terracotta;
+
+            // Redes sociais e rodapé
+            document.getElementById('footer-socials').style.color = selected.terracotta;
+            
+            // Logotipo central em SVG
+            document.getElementById('dynamic-logo-svg').querySelector('circle').setAttribute('fill', selected.terracotta);
+            document.getElementById('dynamic-logo-svg').querySelector('path').setAttribute('stroke', selected.terracotta);
+            document.getElementById('dynamic-logo-svg').querySelectorAll('circle')[1].setAttribute('fill', selected.terracotta);
+        }
+
+        // Função para alternar de abas de controle
+        function switchTab(tabId) {
+            const panelPreview = document.getElementById('panel-preview');
+            const panelGenerator = document.getElementById('panel-generator');
+            const tabPreviewBtn = document.getElementById('tab-preview');
+            const tabGeneratorBtn = document.getElementById('tab-generator');
+
+            if (tabId === 'preview') {
+                panelPreview.classList.remove('hidden');
+                panelGenerator.classList.add('hidden');
+                
+                tabPreviewBtn.style.backgroundColor = 'var(--brand-terracotta)';
+                tabPreviewBtn.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-white shadow-sm";
+                
+                tabGeneratorBtn.style.backgroundColor = 'transparent';
+                tabGeneratorBtn.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-slate-500 hover:text-slate-800";
+            } else {
+                panelPreview.classList.add('hidden');
+                panelGenerator.classList.remove('hidden');
+                
+                tabGeneratorBtn.style.backgroundColor = 'var(--brand-terracotta)';
+                tabGeneratorBtn.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-white shadow-sm";
+                
+                tabPreviewBtn.style.backgroundColor = 'transparent';
+                tabPreviewBtn.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-slate-500 hover:text-slate-800";
+                
+                refreshTextPreview();
+            }
+        }
+
+        // Gera a mensagem de WhatsApp formatada com emojis e negritos corretos
+        function buildWhatsAppMessage() {
+            const parentName = document.getElementById('parent-name').value.trim();
+            const babyName = document.getElementById('baby-name').value.trim();
+            
+            const greeting = parentName ? `Olá, ${parentName}! ✨` : 'Olá! ✨';
+            const babySection = babyName ? ` com o(a) pequeno(a) ${babyName}` : '';
+            
+            return `${greeting}
+
+Fiquei muito feliz com o nosso contato e com a oportunidade de apoiar a sua família nesse momento tão especial e transformador${babySection}.
+
+Preparei com muito carinho os detalhes da nossa *Consultoria de Transição e Mentoria Neonatal*. O meu objetivo é trazer segurança técnica aliada a um cuidado profundamente acolhedor para os seus primeiros dias.
+
+📍 *Escopo da Mentoria (Período dedicado de 8 horas):*
+
+🍼 *Manejo da Amamentação:* Ajuste prático de pega, prevenção de intercorrências (fissuras e dores) e mais conforto para a mãe.
+🛁 *Cuidados Práticos com o Bebê:* Banho humanizado, higiene segura do coto umbilical, técnicas efetivas para alívio de cólicas e troca de fraldas.
+💤 *Segurança e Sono:* Orientações sobre o sono seguro do bebê e identificação precoce de sinais de alerta na saúde do recém-nascido.
+🤍 *Autonomia Familiar:* Ferramentas práticas para que vocês se sintam seguros, confiantes e autônomos, mesmo nos momentos em que eu não estiver presente.
+
+🌟 *O meu grande diferencial:*
+Minha atuação é totalmente baseada na minha formação e residência em *Enfermagem Obstétrica pela UFMG*. Isso une o mais alto nível de suporte técnico-científico a um olhar sensível e humanizado sobre as necessidades da mãe e do bebê.
+
+💳 *Investimento:*
+• Valor: *R$ 700,00* por período (8 horas dedicadas)
+• Incluso: Deslocamento para Belo Horizonte (BH) + Emissão de nota fiscal para fins de reembolso ou declaração.
+
+⚠️ *Nota sobre disponibilidade:*
+Como realizo um acompanhamento exclusivo e altamente personalizado, minha agenda de atendimentos é limitada por mês. Caso essa proposta faça sentido para vocês, me avise para que eu possa checar as datas e reservar o seu período com prioridade.
+
+Estou à inteira disposição para cuidar de vocês com toda a atenção e amor que esse momento merece. Como podemos caminhar juntos? 🤍`;
+        }
+
+        // Atualiza a pré-visualização de texto do gerador
+        function refreshTextPreview() {
+            document.getElementById('preview-text-box').textContent = buildWhatsAppMessage();
+        }
+
+        // Copia para área de transferência com suporte a iFrame Sandbox
+        function handleClipboardCopy() {
+            const copyContent = buildWhatsAppMessage();
+            const dummyArea = document.createElement('textarea');
+            dummyArea.value = copyContent;
+            document.body.appendChild(dummyArea);
+            dummyArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    triggerToast();
+                }
+            } catch (err) {
+                console.warn('Erro ao copiar', err);
+            }
+            document.body.removeChild(dummyArea);
+        }
+
+        // Apresenta o aviso de sucesso (Toast)
+        function triggerToast() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Executa o pre-load com os dados básicos
+        window.onload = function() {
+            refreshTextPreview();
+        };
+    </script>
+</body>
+</html>
